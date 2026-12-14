@@ -223,13 +223,17 @@ docker compose ps        # wait until all three are "healthy" (Kafka takes ~20 s
 You don't build Stage 1 from scratch. You get it ready-made, working and measurable, and you spend
 the lab on what this tutorial is really about: changing its architecture in Stages 2 to 4.
 
-The starter contains the two NestJS services and the load generator. Copy them into `order-lab/`:
+The starter is the
+[`starter-projects/order-lab`](https://github.com/krish/enterprise-architecture-training/tree/main/starter-projects/order-lab)
+folder of the course repository,
+[krish/enterprise-architecture-training](https://github.com/krish/enterprise-architecture-training).
+It contains the two NestJS services and the load generator. Copy them into `order-lab/`:
 
 ```bash
 # Terminal C, in order-lab/
-git clone --depth 1 <templates-repo-url> /tmp/ucsc-templates
-cp -r /tmp/ucsc-templates/order-lab-starter/. .
-rm -rf /tmp/ucsc-templates
+git clone --depth 1 https://github.com/krish/enterprise-architecture-training.git /tmp/ea-training
+cp -r /tmp/ea-training/starter-projects/order-lab/. .
+rm -rf /tmp/ea-training
 ```
 
 The clone goes to a temporary folder outside your repository, and only the starter's *contents*
@@ -251,8 +255,9 @@ order-lab/
     └── src/
 ```
 
-If you see `order-lab/order-lab-starter/`, the `/.` was missing: move its contents up one level
-and delete the empty folder.
+If you see `order-lab/order-lab/`, the `/.` was missing: move its contents up one level and
+delete the empty folder. And don't clone the course repository *inside* your own repository: the
+clone goes to `/tmp` and is deleted straight after the copy.
 
 Install the packages. `npm ci` installs exactly the versions in `package-lock.json`, and they
 already include everything Stages 2 to 4 need, so the lab doesn't depend on the network later:
@@ -1611,6 +1616,6 @@ One PDF, at most 6 pages.
 | Old behaviour after changing files | Restart the service (Ctrl+C, `npm run start:dev`). |
 | Start again from a clean state | `docker compose down -v` deletes all data, then `docker compose up -d`. |
 
-The complete code for every stage is in the **course repository** under `order-lab/stage-1-sync`,
-`stage-2-cache`, `stage-3-events` and `stage-4-outbox`, if you want to compare. In your own
-repository, `order-lab/` holds only what you built.
+To see everything you changed since the starter, run `git diff` against the commit you made in
+step 3. Committing at the end of each stage makes the report easier: `git diff` between two
+commits shows exactly what one architecture change cost in code.
